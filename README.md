@@ -1,85 +1,123 @@
 # Dotfiles
 
-> A reproducible macOS development environment, managed with [Dotbot](https://github.com/anishathalye/dotbot), Homebrew, and Mise.
+A keyboard-first macOS setup for development and everyday work.
 
-## Quick Start
+## Philosophy
 
-Install [Homebrew](https://brew.sh/), then bootstrap the environment:
+- **Keyboard-first.** Switch workspaces, move windows, and navigate projects without reaching for the mouse.
+- **Declarative.** Keep packages, configuration, and macOS defaults in Git; keep credentials on the machine.
+- **Deliberate.** Prefer open-source tools and keep the core setup small enough to understand and maintain.
 
-```bash
-git clone <REPO_URL> ~/.dotfiles
-~/.dotfiles/install
+## Stack
+
+| Role | Tools |
+| --- | --- |
+| Window management | [AeroSpace](https://github.com/nikitabobko/AeroSpace) |
+| Key remapping | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) |
+| Terminal | [Ghostty](https://ghostty.org/), [Herdr](https://herdr.dev/) |
+| Shell and prompt | [Fish](https://fishshell.com/), [Starship](https://starship.rs/) |
+| Editors | [Zed](https://zed.dev/), [Neovim](https://neovim.io/) |
+| Git | [Lazygit](https://github.com/jesseduffield/lazygit) |
+| Coding agents | [OpenCode](https://opencode.ai/), [Codex](https://github.com/openai/codex) |
+| Browser | [Zen](https://zen-browser.app/) |
+| Packages and runtimes | [Homebrew](https://brew.sh/), [mise](https://mise.jdx.dev/) |
+| Configuration links | [Dotbot](https://github.com/anishathalye/dotbot) |
+
+See [`configs/Brewfile`](configs/Brewfile) for the full package and application list.
+
+## Installation
+
+The full bundle targets Apple Silicon Macs. Install [Homebrew](https://brew.sh/)
+and make sure `brew`, `git`, and `python3` are on your `PATH`. Install Fish before
+running the bootstrap: the installer calls it before it runs the Homebrew bundle.
+
+> [!WARNING]
+> The installer runs `brew bundle --force-cleanup`. Homebrew packages and apps
+> that aren't in the Brewfile may be removed. Review the bundle before running
+> it on a machine you already use.
+
+If you already have a `~/.aerospace.toml`, back it up and move it aside before
+installing. Dotbot won't overwrite it.
+
+```sh
+brew install fish
+git clone https://github.com/ekuziakov/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./install
 ```
 
-The installer:
+The installer initializes Dotbot, symlinks configuration, prepares local secret
+templates, installs the Brewfile and [mise tools](configs/mise/config.toml), and
+applies [macOS defaults](platforms/mac/settings.fish) for Finder, the Dock,
+Mission Control, and screenshots.
 
-1. Initializes the Dotbot submodule.
-2. Links the managed configuration into your home directory.
-3. Installs the Homebrew bundle.
-4. Installs tools declared in Mise.
+### Optional: Make Fish your login shell
+
+Run this from your current macOS shell (zsh or Bash), then open a new terminal:
+
+```sh
+fish_path="$(command -v fish)"
+grep -Fxq "$fish_path" /etc/shells || printf '%s\n' "$fish_path" | sudo tee -a /etc/shells
+chsh -s "$fish_path"
+```
+
+## AeroSpace shortcuts
+
+Open AeroSpace after installation; this configuration doesn't start it at login.
+
+| Shortcut | Action |
+| --- | --- |
+| `⌥` + `H` / `J` / `K` / `L` | Focus the window to the left / below / above / right |
+| `⌥⇧` + `H` / `J` / `K` / `L` | Move the focused window |
+| `⌥` + `1`–`9` | Switch workspaces |
+| `⌥⇧` + `1`–`9` | Send the focused window to another workspace |
+| `⌥` + `Tab` | Return to the previous workspace |
+| `⌥` + `F` | Toggle fullscreen |
+
+See the [AeroSpace configuration](configs/aerospace/aerospace.toml) for all bindings.
+
+## Repository layout
+
+```text
+.
+├── configs/           # App configuration and Brewfile
+├── platforms/mac/     # macOS defaults
+├── scripts/           # Setup helpers
+├── secrets.example/   # Empty secret templates
+├── dotbot/            # Dotbot submodule
+├── install            # Bootstrap entry point
+└── install.conf.yaml  # Symlinks and setup tasks
+```
+
+## Maintenance
+
+Edit [`configs/`](configs) for application settings and
+[`install.conf.yaml`](install.conf.yaml) for symlinks and setup tasks. Changes
+to files that are already symlinked don't need a reinstall. When the package
+list or setup tasks change, preview the cleanup before re-running the installer:
+
+```sh
+brew bundle cleanup --file "$HOME/.dotfiles/configs/Brewfile"
+```
+
+Decline the cleanup prompt to preview without removing anything. If the list
+looks right, run `~/.dotfiles/install` to apply the changes.
 
 ## Secrets
 
-Only empty templates from [`secrets.example/`](secrets.example) belong in Git.
-The installer copies missing templates into `~/.config/secrets/`, with directory
-permissions `700` and new file permissions `600`. Existing files are never
-overwritten.
+The installer creates missing files in `~/.config/secrets/` from empty
+[`secrets.example/`](secrets.example) templates. The directory is set to mode
+`700` and new files to `600`; existing files are never overwritten. Fill the
+files from your password manager and keep the values out of Git.
 
-To prepare secret files without running the full installer:
+To prepare the files without installing anything else:
 
-```bash
+```sh
 bash ~/.dotfiles/scripts/setup-secrets.sh
 ```
 
-On a new computer, run the installer, then fill each file in
-`~/.config/secrets/` with its real value from your password manager. Keep these
-values outside the repository.
-
-For Hindsight, put the full MCP endpoint URL in `~/.config/secrets/hindsight-url`
-without quotes or a trailing newline.
-Put only the token in `~/.config/secrets/hindsight-token`:
-no `Bearer` prefix, quotes, or trailing newline. Then remove `"disabled": true`
-from the `hindsight` server in `configs/opencode/opencode.jsonc`. OpenCode reads
-the token through `{file:~/.config/secrets/hindsight-token}`.
-
-## Default Shell
-
-Set Fish as the default login shell after installation:
-
-```fish
-if test "$SHELL" != (command -v fish)
-  command -v fish | sudo tee -a /etc/shells
-  chsh -s (command -v fish)
-end
-```
-
-Open a new terminal session after running the command.
-
-## Included
-
-| Area | Configuration |
-| --- | --- |
-| Editors | Neovim, Zed |
-| Terminal | Ghostty, Alacritty, tmux, Zellij, Yazi |
-| Shell | Fish, Zsh, Starship, Mise |
-| Desktop | Karabiner-Elements, Hammerspoon |
-| Development | LazyGit, OpenCode |
-
-All configuration lives in [`configs/`](configs) and is linked to the appropriate location by Dotbot.
-
-## Keep It Current
-
-Re-run the installer whenever the configuration or package bundle changes:
-
-```bash
-~/.dotfiles/install
-```
-
-Packages and applications are declared in [`configs/Brewfile`](configs/Brewfile).
-
-> [!WARNING]
-> Homebrew runs with `--cleanup`. Packages installed outside the Brewfile can be removed during an update.
-
-## Platform
-
-macOS is the supported platform. The installer applies [`platforms/mac/settings.fish`](platforms/mac/settings.fish) system defaults on macOS and installs `build-essential` on Debian-based Linux systems.
+For Hindsight in OpenCode, put the full MCP endpoint in `hindsight-url` and the
+raw token in `hindsight-token`, both without quotes or a trailing newline. Don't
+include `Bearer` in the token file; OpenCode adds it. If you don't use Hindsight,
+set `"disabled": true` for that server in
+[`configs/opencode/opencode.jsonc`](configs/opencode/opencode.jsonc).
