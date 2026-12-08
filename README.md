@@ -17,6 +17,7 @@ A keyboard-first macOS setup for development and everyday work.
 | Maccy | Find and reuse recent clipboard entries. |
 | Rex | Use as my terminal and manage coding-agent sessions, including from my phone. |
 | Handy | Dictate text into any app with the right Command key. |
+| Parrot | Read selected text aloud. |
 | Zen | Browse the web. |
 | Zed and Neovim | Use Zed for coding. The repo also configures Neovim for terminal editing. |
 | Obsidian | Open Markdown repositories as vaults and browse their notes. |
@@ -71,7 +72,7 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 - **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
 - **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
-The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`.
+The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
 
 For a Hindsight MCP connection, the installer also links a [Codex authentication helper](configs/codex/hindsight-headers.py). It reads the raw bearer token from the owner-only file `~/.config/secrets/hindsight-token`. Keep the bank URL and MCP settings in the private repo that owns the service.
 

@@ -26,14 +26,14 @@
         path: configs/zellij
     ~/.config/yazi:
         path: configs/yazi
-    ~/.config/karabiner:
-        path: configs/karabiner
     ~/.config/fish:
         path: configs/fish
     ~/.config/lazygit:
         path: configs/lazygit
     ~/.codex/AGENTS.md:
         path: configs/codex/AGENTS.md
+    ~/.codex/hooks.json:
+        path: configs/codex/hooks.json
     ~/.codex/hindsight-headers.py:
         path: configs/codex/hindsight-headers.py
     ~/.agents/skills/rex:
