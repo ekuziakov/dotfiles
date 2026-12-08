@@ -74,6 +74,11 @@
       stdout: true
       stderr: true
     -
+      description: Install the Browser Use skill for Codex
+      command: mise exec -- browser-use skill install --target codex
+      stdout: true
+      stderr: true
+    -
       description: Applying macOS settings
       command: fish -c 'if test (uname) = Darwin; fish platforms/mac/settings.fish; end'
       stdin: true

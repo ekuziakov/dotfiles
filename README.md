@@ -74,6 +74,34 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 
 The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
 
+### Browser Use in Codex
+
+The bootstrap installs the pinned Browser Use CLI with mise and registers its
+bundled skill under `~/.codex/skills/browser-use/`. On an existing machine,
+run these commands to apply just the Browser Use setup:
+
+```sh
+mise install pipx:browser-use
+mise exec -- browser-use skill install --target codex
+```
+
+Open `chrome://inspect/#remote-debugging` in Chrome and enable **Allow remote
+debugging for this browser instance**. On macOS, if the terminal running Codex
+cannot read Chrome's `DevToolsActivePort` file, allow **Google Chrome** for that
+terminal app under **System Settings → Privacy & Security → Files & Folders**.
+For Codex running in Rex, grant the permission to **Rex**.
+
+In a fresh Codex session, ask Browser Use to open `https://example.com` and read
+its heading. Click **Allow** if Chrome asks to approve the connection. The
+connection can access the browser session's tabs and signed-in sites. Local
+Browser Use works without a Chrome extension or a Browser Use Cloud account.
+
+If Browser Use has already fallen back to a temporary Chromium profile, run
+`mise exec -- browser-use --reload` after granting access. Run
+`mise exec -- browser-use --doctor` if the connection still fails.
+
+### Hindsight
+
 For a Hindsight MCP connection, the installer also links a [Codex authentication helper](configs/codex/hindsight-headers.py). It reads the raw bearer token from the owner-only file `~/.config/secrets/hindsight-token`. Keep the bank URL and MCP settings in the private repo that owns the service.
 
 ## Repository layout
