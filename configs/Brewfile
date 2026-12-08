@@ -24,6 +24,7 @@ brew "neovim"
 
 # CLI: Media and documents
 brew "ffmpeg"
+brew "icloudpd"
 brew "imagemagick"
 brew "poppler"
 brew "yt-dlp"
