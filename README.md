@@ -71,7 +71,9 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 - **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
 - **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
-The installer links [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) into `~/.agents/skills/` for Codex.
+The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`.
+
+For a Hindsight MCP connection, the installer also links a [Codex authentication helper](configs/codex/hindsight-headers.py). It reads the raw bearer token from the owner-only file `~/.config/secrets/hindsight-token`. Keep the bank URL and MCP settings in the private repo that owns the service.
 
 ## Repository layout
 

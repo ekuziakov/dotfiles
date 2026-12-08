@@ -32,6 +32,10 @@
         path: configs/fish
     ~/.config/lazygit:
         path: configs/lazygit
+    ~/.codex/AGENTS.md:
+        path: configs/codex/AGENTS.md
+    ~/.codex/hindsight-headers.py:
+        path: configs/codex/hindsight-headers.py
     ~/.agents/skills/rex:
         path: skills/rex
     ~/.agents/skills/impeccable:
