@@ -50,6 +50,7 @@ cask "codex"
 cask "ghostty"
 cask "herdr-app"
 cask "orbstack"
+cask "rex-app"
 cask "tableplus"
 cask "zed"
 
