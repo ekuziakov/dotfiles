@@ -4,26 +4,28 @@ A keyboard-first macOS setup for development and everyday work.
 
 ## Philosophy
 
-- **Keyboard-first.** Switch workspaces, move windows, and navigate projects without reaching for the mouse.
+- **Keyboard-first.** Navigate tools and projects without reaching for the mouse.
 - **Declarative.** Keep packages, configuration, and macOS defaults in Git; keep credentials on the machine.
 - **Deliberate.** Prefer open-source tools and keep the core setup small enough to understand and maintain.
 
-## Stack
+## Daily tools
 
-| Role | Tools |
+| Tool | How I use it |
 | --- | --- |
-| Window management | [AeroSpace](https://github.com/nikitabobko/AeroSpace) |
-| Key remapping | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) |
-| Terminal | [Ghostty](https://ghostty.org/), [Herdr](https://herdr.dev/) |
-| Shell and prompt | [Fish](https://fishshell.com/), [Starship](https://starship.rs/) |
-| Editors | [Zed](https://zed.dev/), [Neovim](https://neovim.io/) |
-| Git | [Lazygit](https://github.com/jesseduffield/lazygit) |
-| Coding agents | [OpenCode](https://opencode.ai/), [Codex](https://github.com/openai/codex) |
-| Browser | [Zen](https://zen-browser.app/) |
-| Packages and runtimes | [Homebrew](https://brew.sh/), [mise](https://mise.jdx.dev/) |
-| Configuration links | [Dotbot](https://github.com/anishathalye/dotbot) |
+| Bitwarden | Store credentials and use its SSH agent for key-based access. |
+| FlClash | Run the local HTTP proxy for every Fish session. Tools that honor `HTTP_PROXY` and `HTTPS_PROXY` use `http://127.0.0.1:7897`. |
+| Maccy | Find and reuse recent clipboard entries. |
+| Rex | Use as my terminal and manage coding-agent sessions, including from my phone. |
+| Handy | Dictate text into any app with the right Command key. |
+| Zen | Browse the web. |
+| Zed and Neovim | Use Zed for coding. The repo also configures Neovim for terminal editing. |
+| Obsidian | Open Markdown repositories as vaults and browse their notes. |
+| Fish and Starship | Use Fish as my shell and Starship for the prompt. |
+| OpenCode and Codex | Work with coding agents. |
+| OrbStack and Lazygit | Run Docker locally and work with Git from the terminal. |
+| Homebrew, mise, and Dotbot | Install packages and apps with Homebrew, manage development tools with mise, and link configuration with Dotbot. |
 
-See [`configs/Brewfile`](configs/Brewfile) for the full package and application list.
+See [the Brewfile](configs/Brewfile) for the full package and app list.
 
 ## Installation
 
@@ -35,9 +37,6 @@ running the bootstrap: the installer calls it before it runs the Homebrew bundle
 > The installer runs `brew bundle --force-cleanup`. Homebrew packages and apps
 > that aren't in the Brewfile may be removed. Review the bundle before running
 > it on a machine you already use.
-
-If you already have a `~/.aerospace.toml`, back it up and move it aside before
-installing. Dotbot won't overwrite it.
 
 ```sh
 brew install fish
@@ -61,20 +60,16 @@ grep -Fxq "$fish_path" /etc/shells || printf '%s\n' "$fish_path" | sudo tee -a /
 chsh -s "$fish_path"
 ```
 
-## AeroSpace shortcuts
+## After installation
 
-Open AeroSpace after installation; this configuration doesn't start it at login.
+Dotbot links the Zed settings and keymap, Ghostty, Fish, OpenCode, and other tracked configuration. Review [the install configuration](install.conf.yaml) to see what the bootstrap restores. Finish the settings that require app access or a macOS prompt:
 
-| Shortcut | Action |
-| --- | --- |
-| `⌥` + `H` / `J` / `K` / `L` | Focus the window to the left / below / above / right |
-| `⌥⇧` + `H` / `J` / `K` / `L` | Move the focused window |
-| `⌥` + `1`–`9` | Switch workspaces |
-| `⌥⇧` + `1`–`9` | Send the focused window to another workspace |
-| `⌥` + `Tab` | Return to the previous workspace |
-| `⌥` + `F` | Toggle fullscreen |
-
-See the [AeroSpace configuration](configs/aerospace/aerospace.toml) for all bindings.
+- **Bitwarden.** Sign in to the desktop app, enable its SSH agent, and run `ssh-add -l` from Fish with the vault unlocked to check that it offers your keys. [Bitwarden SSH agent setup](https://bitwarden.com/help/ssh-agent/)
+- **FlClash.** Import the profile from its original source and start the local proxy. Confirm that it listens on the address in the table above. Keep subscriptions and profile exports containing credentials out of Git.
+- **Handy.** Grant Microphone and Accessibility access, set the dictation shortcut to right Command, select a speech model, and dictate a test sentence into another app. [Handy first-launch setup](https://handy.computer/docs)
+- **Maccy.** Set your clipboard shortcut and launch preference if you use custom settings. Grant Accessibility access if you enable automatic paste. [Maccy setup notes](https://github.com/p0deje/Maccy#faq)
+- **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
+- **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
 ## Repository layout
 
