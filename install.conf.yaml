@@ -32,8 +32,10 @@
         path: configs/fish
     ~/.config/lazygit:
         path: configs/lazygit
-    ~/.config/opencode:
-        path: configs/opencode
+    ~/.agents/skills/rex:
+        path: skills/rex
+    ~/.agents/skills/impeccable:
+        path: skills/impeccable
     ~/.config/starship.toml:
         path: configs/starship/starship.toml
     ~/.hammerspoon:

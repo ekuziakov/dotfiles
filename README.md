@@ -21,7 +21,7 @@ A keyboard-first macOS setup for development and everyday work.
 | Zed and Neovim | Use Zed for coding. The repo also configures Neovim for terminal editing. |
 | Obsidian | Open Markdown repositories as vaults and browse their notes. |
 | Fish and Starship | Use Fish as my shell and Starship for the prompt. |
-| OpenCode and Codex | Work with coding agents. |
+| Codex | Use as my coding agent in Rex. |
 | OrbStack and Lazygit | Run Docker locally and work with Git from the terminal. |
 | Homebrew, mise, and Dotbot | Install packages and apps with Homebrew, manage development tools with mise, and link configuration with Dotbot. |
 
@@ -62,7 +62,7 @@ chsh -s "$fish_path"
 
 ## After installation
 
-Dotbot links the Zed settings and keymap, Ghostty, Fish, OpenCode, and other tracked configuration. Review [the install configuration](install.conf.yaml) to see what the bootstrap restores. Finish the settings that require app access or a macOS prompt:
+Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked configuration. Review [the install configuration](install.conf.yaml) to see what the bootstrap restores. Finish the settings that require app access or a macOS prompt:
 
 - **Bitwarden.** Sign in to the desktop app, enable its SSH agent, and run `ssh-add -l` from Fish with the vault unlocked to check that it offers your keys. [Bitwarden SSH agent setup](https://bitwarden.com/help/ssh-agent/)
 - **FlClash.** Import the profile from its original source and start the local proxy. Confirm that it listens on the address in the table above. Keep subscriptions and profile exports containing credentials out of Git.
@@ -71,12 +71,15 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, OpenCode, and other tra
 - **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
 - **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
+The installer links [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) into `~/.agents/skills/` for Codex.
+
 ## Repository layout
 
 ```text
 .
 ├── configs/           # App configuration and Brewfile
 ├── platforms/mac/     # macOS defaults
+├── skills/            # Codex skills
 ├── scripts/           # Setup helpers
 ├── secrets.example/   # Empty secret templates
 ├── dotbot/            # Dotbot submodule
@@ -110,9 +113,3 @@ To prepare the files without installing anything else:
 ```sh
 bash ~/.dotfiles/scripts/setup-secrets.sh
 ```
-
-For Hindsight in OpenCode, put the full MCP endpoint in `hindsight-url` and the
-raw token in `hindsight-token`, both without quotes or a trailing newline. Don't
-include `Bearer` in the token file; OpenCode adds it. If you don't use Hindsight,
-set `"disabled": true` for that server in
-[`configs/opencode/opencode.jsonc`](configs/opencode/opencode.jsonc).

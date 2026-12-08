@@ -19,7 +19,6 @@ brew "lazydocker"
 brew "lazygit"
 brew "mise"
 brew "neovim"
-brew "opencode"
 
 # CLI: Media and documents
 brew "ffmpeg"
