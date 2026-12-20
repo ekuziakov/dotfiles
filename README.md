@@ -72,7 +72,14 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 - **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
 - **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
-The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
+The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and each [shared skill](skills/) into its own directory under `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
+
+Alongside [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md), four skills run only when named in a Codex prompt.
+
+- [`$independent-review`](skills/independent-review/SKILL.md) asks a fresh agent to check work against the original objective.
+- [`$task-planning`](skills/task-planning/SKILL.md) divides an objective into verifiable deliverables.
+- [`$handoff`](skills/handoff/SKILL.md) prepares a concise document for the next session.
+- [`$challenge-assumptions`](skills/challenge-assumptions/SKILL.md) tests the reasoning behind a proposed decision.
 
 ### Codex in T3 Code
 

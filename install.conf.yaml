@@ -42,6 +42,14 @@
         path: skills/rex
     ~/.agents/skills/impeccable:
         path: skills/impeccable
+    ~/.agents/skills/independent-review:
+        path: skills/independent-review
+    ~/.agents/skills/task-planning:
+        path: skills/task-planning
+    ~/.agents/skills/handoff:
+        path: skills/handoff
+    ~/.agents/skills/challenge-assumptions:
+        path: skills/challenge-assumptions
     ~/.config/starship.toml:
         path: configs/starship/starship.toml
     ~/.hammerspoon:
