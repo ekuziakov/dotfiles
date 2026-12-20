@@ -74,6 +74,12 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 
 The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and the [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md) skills into `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
 
+### Codex in T3 Code
+
+Dotbot links [T3 Code settings](configs/t3-code/settings.json) to
+`~/.t3/userdata/settings.json`. Codex uses the local FlClash proxy. Review changes
+made in T3 Code for private values before committing.
+
 ### Browser Use in Codex
 
 The bootstrap installs the pinned Browser Use CLI with mise and registers its

@@ -1,0 +1,33 @@
+{
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "idleCompaction": "onReturn",
+  "providerInstances": {
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": false
+    },
+    "codex": {
+      "driver": "codex",
+      "environment": [
+        {
+          "name": "HTTP_PROXY",
+          "value": "http://127.0.0.1:7897",
+          "sensitive": false
+        },
+        {
+          "name": "HTTPS_PROXY",
+          "value": "http://127.0.0.1:7897",
+          "sensitive": false
+        },
+        {
+          "name": "NO_PROXY",
+          "value": "localhost,127.0.0.1",
+          "sensitive": false
+        }
+      ],
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  }
+}

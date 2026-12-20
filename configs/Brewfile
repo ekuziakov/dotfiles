@@ -52,6 +52,7 @@ cask "codex"
 cask "ghostty"
 cask "orbstack"
 cask "rex-app"
+cask "t3-code"
 cask "tableplus"
 cask "zed"
 

@@ -30,6 +30,8 @@
         path: configs/fish
     ~/.config/lazygit:
         path: configs/lazygit
+    ~/.t3/userdata/settings.json:
+        path: configs/t3-code/settings.json
     ~/.codex/AGENTS.md:
         path: configs/codex/AGENTS.md
     ~/.codex/hooks.json:
