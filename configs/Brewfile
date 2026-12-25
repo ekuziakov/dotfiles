@@ -1,5 +1,6 @@
 # Taps
 tap "chen08209/tap"
+tap "nimbra-mail/tap"
 tap "rishiskhare/parrot"
 
 # CLI: Shell and navigation
@@ -60,7 +61,7 @@ cask "zed"
 cask "discord"
 cask "chen08209/tap/flclash"
 cask "google-chrome"
-cask "readdle-spark"
+cask "nimbra-mail/tap/nimbra"
 cask "tailscale-app"
 cask "telegram"
 cask "transmission"

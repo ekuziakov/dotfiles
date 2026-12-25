@@ -1,0 +1,65 @@
+{
+  "language": "en-US",
+  "theme": "system",
+  "theme_colors": "nimbra",
+  "interface_zoom": 100,
+  "dark_emails": true,
+  "sidebar_auto_hide": false,
+  "subject_own_line": true,
+  "conversations": true,
+  "newest_first": false,
+  "row_buttons": [
+    "done",
+    "snooze",
+    "remind"
+  ],
+  "original_view": true,
+  "load_images": true,
+  "reader_images": true,
+  "reader_text": "default",
+  "mark_read": "open",
+  "space_next_unread": false,
+  "attachments_above": false,
+  "undo_send": 6,
+  "quote_replies": true,
+  "done_after_answer": false,
+  "attachment_reminder": true,
+  "compose_in_window": false,
+  "notifications": true,
+  "notify_about": "inbox",
+  "notify_sound": true,
+  "notification_pictures": true,
+  "notification_actions": [
+    "archive",
+    "markread"
+  ],
+  "dock_badge": true,
+  "badge_count": "inbox",
+  "check_every": 30,
+  "keep_mail": "OneYear",
+  "usage_counts": true,
+  "auto_update": true,
+  "secure_dns": true,
+  "avatar_sources": [
+    {
+      "id": "apple",
+      "enabled": true
+    },
+    {
+      "id": "business",
+      "enabled": true
+    },
+    {
+      "id": "gravatar",
+      "enabled": false
+    },
+    {
+      "id": "website",
+      "enabled": true
+    },
+    {
+      "id": "google",
+      "enabled": false
+    }
+  ]
+}

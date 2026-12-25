@@ -60,6 +60,15 @@
 
 - shell:
     - [bash scripts/setup-secrets.sh, Preparing local secret files]
+    -
+      description: Preparing Nimbra preferences on first install
+      command: |
+        dir="$HOME/Library/Application Support/Nimbra"
+        if [ "$(uname)" = Darwin ] && [ ! -e "$dir/settings.json" ] && [ ! -L "$dir/settings.json" ]; then
+          umask 077
+          mkdir -p "$dir" && cp -n configs/nimbra/settings.json "$dir/settings.json"
+        fi
+      stderr: true
     - [git submodule update --init --recursive, Installing submodules]
     -
       description: Installing linux dependencies

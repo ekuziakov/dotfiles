@@ -19,6 +19,7 @@ A keyboard-first macOS setup for development and everyday work.
 | Handy | Dictate text into any app with the right Command key. |
 | Parrot | Read selected text aloud. |
 | Zen | Browse the web. |
+| Nimbra | Read and archive email with keyboard shortcuts. |
 | Zed and Neovim | Use Zed for coding. The repo also configures Neovim for terminal editing. |
 | Obsidian | Open Markdown repositories as vaults and browse their notes. |
 | Fish and Starship | Use Fish as my shell and Starship for the prompt. |
@@ -70,6 +71,7 @@ Dotbot links the Zed settings and keymap, Ghostty, Fish, and other tracked confi
 - **Handy.** Grant Microphone and Accessibility access, set the dictation shortcut to right Command, select a speech model, and dictate a test sentence into another app. [Handy first-launch setup](https://handy.computer/docs)
 - **Maccy.** Set your clipboard shortcut and launch preference if you use custom settings. Grant Accessibility access if you enable automatic paste. [Maccy setup notes](https://github.com/p0deje/Maccy#faq)
 - **Rex.** Reconnect the phone client to the Rex server on the new Mac and check that you can open and control a test terminal. [Rex](https://www.superlogical.com/rex)
+- **Nimbra.** Connect your mail accounts and check that each inbox syncs. Review the [initial preferences](#nimbra).
 - **Zen and coding tools.** Reconnect browser sync if you use it and confirm that the data you care about came across. Sign in to the coding agents you use and restore any required integration credentials using the instructions below. [Zen sync help](https://docs.zen-browser.app/faq)
 
 The installer links [global Codex instructions](configs/codex/AGENTS.md) into `~/.codex/AGENTS.md` and each [shared skill](skills/) into its own directory under `~/.agents/skills/`. It also links the [Codex hooks](configs/codex/hooks.json) for Rex and Impeccable. Review new or changed hooks with `/hooks` in Codex.
@@ -80,6 +82,17 @@ Alongside [Rex](skills/rex/SKILL.md) and [Impeccable](skills/impeccable/SKILL.md
 - [`$task-planning`](skills/task-planning/SKILL.md) divides an objective into verifiable deliverables.
 - [`$handoff`](skills/handoff/SKILL.md) prepares a concise document for the next session.
 - [`$challenge-assumptions`](skills/challenge-assumptions/SKILL.md) tests the reasoning behind a proposed decision.
+
+### Nimbra
+
+On macOS, Dotbot copies the [initial preferences](configs/nimbra/settings.json)
+to `~/Library/Application Support/Nimbra/settings.json` only when that file is
+missing. The template enables anonymous usage counts, remote images, business
+logos and website icons. Change these in Nimbra on an existing Mac.
+
+Nimbra replaces the file when saving and adds account details, signatures and
+recent searches. Keep the live file local. To carry a change to future installs,
+edit the corresponding preference in the template.
 
 ### Codex in T3 Code
 
